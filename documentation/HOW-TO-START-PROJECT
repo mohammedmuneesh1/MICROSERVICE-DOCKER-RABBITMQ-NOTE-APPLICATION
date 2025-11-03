@@ -1,0 +1,18 @@
+
+
+
+step-1 : open docker desktop, makesure the mongo db there is stopped 
+step-2: open terminal as administrator 
+step-3:route to your folder(PS D:\LEARN-PROJECTS\MICROSERVICE\NOTE APP\BACKEND>)
+
+step-3:route to your folder(PS D:\LEARN-PROJECTS\MICROSERVICE\NOTE APP\BACKEND>)
+step-4 :type ls to see folder strucutre 
+step-4: docker-compose up -d  (if any change made do build)
+(if the container already made then run " docker-compose up --build")
+
+
+
+
+
+
+

@@ -1,0 +1,124 @@
+
+# before running  the docker compose yml , stop the docker desktop mongodb connect #there will conflict if we run with docker compose
+
+docker-compose runnig 
+
+step-1 : stop the mongo on docker-desktop
+step-2 open terminal as administrator 
+step-3:route to your folder(PS D:\LEARN-PROJECTS\MICROSERVICE\NOTE APP\BACKEND>)
+step-4: ls
+output:
+    Directory: D:\LEARN-PROJECTS\MICROSERVICE\NOTE APP\BACKEND
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        22-10-2025     23:50                user-service
+-a----        22-10-2025     23:49           1412 docker-compose.yml
+
+step-5: docker-compose up -d  
+(if the container already made then run " docker-componse up build")
+-d means detachment mode 
+
+i) Docker runs all the services in the background.
+ii) The terminal is free to use for other commands.
+iii) Logs are not displayed automatically (but you can check them using docker-compose logs).
+
+
+OUTPUT OF STEP 5 
+
+
+PS D:\LEARN-PROJECTS\MICROSERVICE\NOTE APP\BACKEND> docker-compose up -d
+
+time="2025-10-23T00:12:05+05:30" level=warning msg="D:\\LEARN-PROJECTS\\MICROSERVICE\\NOTE APP\\BACKEND\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+[+] Building 88.2s (13/13) FINISHED
+ => [internal] load local bake definitions                                                                                      0.0s
+ => => reading from stdin 608B                                                                                                  0.0s
+ => [internal] load build definition from Dockerfile                                                                            0.0s
+ => => transferring dockerfile: 933B                                                                                            0.0s
+ => [internal] load metadata for docker.io/library/node:18                                                                      3.7s
+ => [auth] library/node:pull token for registry-1.docker.io                                                                     0.0s
+ => [internal] load .dockerignore                                                                                               0.0s
+ => => transferring context: 2B                                                                                                 0.0s
+ => [1/5] FROM docker.io/library/node:18@sha256:c6ae79e38498325db67193d391e6ec1d224d96c693a8a4d943498556716d3783               73.1s
+ => => resolve docker.io/library/node:18@sha256:c6ae79e38498325db67193d391e6ec1d224d96c693a8a4d943498556716d3783                0.0s
+ => => sha256:3697be50c98b9d071df4637e1d3491d00e7b9f3a732768c876d82309b3c5a145 1.25MB / 1.25MB                                  0.8s
+ => => sha256:c6b30c3f16966552af10ac00521f60355b1fcfd46ac1c20b1038587e28583ce7 45.68MB / 45.68MB                               15.8s
+ => => sha256:461077a72fb7fe40d34a37d6a1958c4d16772d0dd77f572ec50a1fdc41a3754d 446B / 446B                                      1.2s
+ => => sha256:cda7f44f2bddcc4bb7514474024b3f3705de00ddb6355a33be5ac7808e5b7125 3.32kB / 3.32kB                                  1.3s
+ => => sha256:e23f099911d692f62b851cf49a1e93294288a115f5cd2d014180e4d3684d34ab 211.36MB / 211.36MB                             63.5s
+ => => sha256:79b2f47ad4443652b9b5cc81a95ede249fd976310efdbee159f29638783778c0 64.40MB / 64.40MB                               39.8s
+ => => sha256:37927ed901b1b2608b72796c6881bf645480268eca4ac9a37b9219e050bb4d84 24.02MB / 24.02MB                               19.5s
+ => => sha256:3e6b9d1a95114e19f12262a4e8a59ad1d1a10ca7b82108adcf0605a200294964 48.49MB / 48.49MB                               15.3s
+ => => extracting sha256:3e6b9d1a95114e19f12262a4e8a59ad1d1a10ca7b82108adcf0605a200294964                                       2.2s
+ => => extracting sha256:37927ed901b1b2608b72796c6881bf645480268eca4ac9a37b9219e050bb4d84                                       0.5s
+ => => extracting sha256:79b2f47ad4443652b9b5cc81a95ede249fd976310efdbee159f29638783778c0                                       1.9s
+ => => extracting sha256:e23f099911d692f62b851cf49a1e93294288a115f5cd2d014180e4d3684d34ab                                       6.4s
+ => => extracting sha256:cda7f44f2bddcc4bb7514474024b3f3705de00ddb6355a33be5ac7808e5b7125                                       0.0s
+ => => extracting sha256:c6b30c3f16966552af10ac00521f60355b1fcfd46ac1c20b1038587e28583ce7                                       2.2s
+ => => extracting sha256:3697be50c98b9d071df4637e1d3491d00e7b9f3a732768c876d82309b3c5a145                                       0.0s
+ => => extracting sha256:461077a72fb7fe40d34a37d6a1958c4d16772d0dd77f572ec50a1fdc41a3754d                                       0.0s
+ => [internal] load build context                                                                                               0.1s
+ => => transferring context: 4.37kB                                                                                             0.1s
+ => [2/5] WORKDIR /app                                                                                                          0.5s
+ => [3/5] COPY package*.json ./                                                                                                 0.0s
+ => [4/5] RUN npm install                                                                                                       7.8s
+ => [5/5] COPY . .                                                                                                              0.1s
+ => exporting to image                                                                                                          2.6s
+ => => exporting layers                                                                                                         1.4s
+ => => exporting manifest sha256:2125039a5cd0210b59a9d86d85dcf088df57518d754b9296ebbf90a21219b155                               0.0s
+ => => exporting config sha256:43969534f41ceb989c72b092b51f479bd51ee37b008039a620227e7f4941ec50                                 0.0s
+ => => exporting attestation manifest sha256:251fe494749e4d97675c017fdb208b34e412aaaff0859d2666d6b312fa642e9a                   0.0s
+ => => exporting manifest list sha256:00a8411f7e36dfda23fe1afdedb947e29a212a226c988ca09def1af96a64e3af                          0.0s
+ => => naming to docker.io/library/backend-user-service:latest                                                                  0.0s
+ => => unpacking to docker.io/library/backend-user-service:latest                                                               1.0s
+ => resolving provenance for metadata file                                                                                      0.0s
+[+] Running 5/5
+ ✔ backend-user-service       Built                                                                                             0.0s
+ ✔ Network backend_default    Created                                                                                           0.1s
+ ✔ Volume backend_mongo_data  Created                                                                                           0.0s
+ ✔ Container mongo            Started                                                                                           1.2s
+ ✔ Container user-service     Started                                                                                           1.3s
+
+
+ 
+
+ step-6 check docker container where the folder created in the name of parent folder.
+
+ step-7 : when we try to send a request, then we can see buffer zone issue. why? 
+ becuase mongoose.connect('mongodb://localhost:27017/users').then(()=>{ // here we are using localhost:27017: ,
+ here we are trying to connect mongodb using lcoalhost, but acutally after running the docker-compose.yml , mongodb is running on container and this application is also running on container . 
+ so replace localhost with container name 
+
+
+ services:
+  mongo: #Service name = mongo ✅
+    image: mongo:5
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes: #volume for persisting data even if the container is stopped or deleted or recreated ,
+       - mongo_data:/data/db
+
+
+       mongoose
+// .connect('mongodb://localhost:27017/users') // replacing localhost with Service name = mongo ✅ (check the docker-compose.yml file)
+.connect('mongodb://mongo:27017/users') //Service name = mongo ✅ (check the docker-compose.yml file)
+.then(()=>{
+
+
+step-7 : to stop the docker :docker-compose down 
+
+PS D:\LEARN-PROJECTS\MICROSERVICE\NOTE APP\NOTE-APP-BACKEND> docker-compose down
+[+] Running 3/3
+ ✔ Container user-service        Removed                                                                         10.5s
+ ✔ Container mongo                   Removed                                                                          0.4s
+ ✔ Network note-app-backend_default  Removed      
+
+step-8 : IF NEED TO ONE AGAINE USE  code " docker-componse up --build"
+(go with this command) --build 
+
+✅ Everything is working fine
+✅ Containers are healthy
+✅ Mongo and Node connected successfully
+✅ No warnings or errors

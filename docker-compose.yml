@@ -1,0 +1,89 @@
+#DOCER COMPOSE YML FILE IS USED TO RUN MULTIPLE DOCKER CONTAINER TOGHETHER
+
+# IN USER-SERVICE THE MONGODB RUNNING WHERE? IN THE DOCKER CONTAINER 
+# ALSO WE CONTAINERING THE USER-SERVICE , SO TWO CONTAINER RUNNING THERE
+# SO WE NEED SOME SORT OF MANGER TO MANAGE THEM.
+# HAVE THE CONFIGURATION TO MANAGE ALL THE SERVICE AT ONECE.
+#The docker-compose.yml file is used to define and manage multiple containers -
+# (services) in a single YAML configuration file — instead of running each container manually with long docker run commands.
+#JUST RUN ONE COMMAND, ENTIRE APPLICATION WILL UP AND RUN 
+
+
+#EXPLANATION:
+ #image:mongo:7 the official MongoDB image on Docker Hub
+ #hostPort:containerPort      - 27017:27017,
+
+# Docker Compose file format version
+#version: '3.8' disabling, because the version is replicated
+
+# ⚙️ 2️⃣ What ports Does in Docker Compose
+# ports tells Docker:
+# “Expose a port from inside the container to the outside (host).”
+# ports:
+#   - "3003:3003"
+# The container has something listening on port 3003 inside.
+# You want to access it from your host at localhost:3003.
+
+
+services:
+  mongo: #Service name = mongo ✅
+    image: mongo:7.0 
+    # image: mongodb/mongodb-community-server:latest
+    container_name: mongo
+    ports:
+      - "27017:27017" 
+    volumes: #volume for persisting data even if the container is stopped or deleted or recreated ,
+       - mongo_data:/data/db  
+  rabbitmq:
+    image: rabbitmq:3-management 
+    container_name: rabbitmq #incase name conflict with other project, just rename with another name rabbitmq_chat kind of stuff , ⚠️⚠️ but the important thing is you also need to change on the connect part (sevice name)
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+      #rabbit mq comes with two things: rabittmq and web interface 
+      #rabbit mq by default  on 6772 , then we have web ui it will on 15672:15672 . thi is the web ui web interface we get access to 
+
+
+
+  user-service:
+    build: ./user-service
+    container_name: user-service
+    ports:
+      - "3001:3001"
+    depends_on:
+      - mongo  #this makesure first run the mongo container , else if user-service run first, it wil course =crash bcz mongodb intance not avialable 
+    #telling hey first run the mongo 
+  #   env_file:
+  # - ./user-service/.env   // ⚠️⚠️ Hey, load all the environment variables from this .env file
+  #  and inject them into the container’s environment at runtime
+
+  task-service:
+    build: ./task-service
+    container_name: task-service
+    ports:
+      - "3002:3002"
+    depends_on:
+      - mongo 
+      - rabbitmq #rabbitmq container
+       #this makesure first run the mongo container , else if user-service run first, it wil course =crash bcz mongodb intance not avialable 
+    #telling hey first run the mongo   
+
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    # ports:
+    #   - "3003:3003"
+    depends_on:
+      - mongo 
+      - rabbitmq
+       #rabbitmq container
+       #this makesure first run the mongo container , else if user-service run first, it wil course =crash bcz mongodb intance not avialable 
+    #telling hey first run the mongo   
+  
+
+volumes:
+  mongo_data:    # ✅ This mounts the Docker volume mongo_data to /data/db inside the container.
+
+# docker-compose how you can multiple services together 
+
+
